@@ -1,0 +1,109 @@
+PENDAKI TERAKHIR 2.3
+Misteri Gunung Prau
+
+ANIMASI PENDAKI
+
+Gunakan WASD untuk bergerak, Shift untuk lari, dan Space untuk lompat. A/D tetap dapat mengubah arah saat di udara. Di HP landscape, gunakan joystick, Lari, dan Lompat. Kaki depan dan belakang menekuk dengan pose berbeda. Lengan mengayun bergantian saat berlari, dan lutut meredam pendaratan.
+
+TEMA FAJAR DI PRAU
+
+Menu dan persiapan memakai ilustrasi bergaya fotografi. Di jalur, model 3D, pepohonan, kabut, bendera dan pencahayaan bergerak mengikuti permainan. Gunakan kualitas Sedang sebagai titik awal. Kualitas Tinggi menambahkan bayangan pohon dan bangunan. Kualitas Rendah mengurangi kerapatan rumput dan beban bayangan.
+
+MAIN SENDIRI
+
+Ekstrak paket dan buka “Pendaki Terakhir.html” di Chrome atau Edge dengan WebGL aktif. Semua aset ada di file HTML. Game solo bisa dimainkan tanpa internet, instalasi, atau akun. Jika HP hanya menampilkan pratinjau berkas, buka dengan peramban yang mendukung HTML lokal.
+
+Di HP, game langsung tampil dalam orientasi landscape. Jika rotasi otomatis HP terkunci, game memutar tampilan dan kontrolnya sendiri. Pegang HP menyamping mengikuti arah tulisan. Tombol layar penuh tersedia di menu utama dan menu jeda jika peramban mendukungnya.
+
+Pilih Mulai Mendaki lalu tentukan jenis permainan.
+• Cerita — Temukan Nisa sebelum fajar. Baca papan simpang dan kumpulkan tiga petunjuk. Pilihanmu membuka satu dari tiga akhir. Daftar akhir yang ditemukan tersimpan di Pencapaian.
+• Klasik — Ikuti rute dari basecamp ke puncak tanpa misi pencarian.
+
+Kedua jenis permainan bisa dimainkan dalam mode Horor atau Santai, saat kemarau atau hujan. Tersedia rute Patak Banteng, Dieng, dan Wates. Untuk perjalanan pertama, coba Patak Banteng saat kemarau.
+
+MEMILIH BARANG
+
+• Di Siapkan Ransel, ketuk gambar untuk memilih atau melepas barang. Tanda centang berarti barang sudah masuk ransel. Tombol Panduan menampilkan 14 ilustrasi, berat, dan fungsi tiap barang tanpa mengubah pilihanmu. Baterai cadangan tersedia di warung.
+• Isi otomatis mengganti pilihan awal sesuai rute dan cuaca. Jas hujan ikut dibawa saat musim hujan. Air tambahan ikut dibawa di Wates. Pilihan dapat diubah lagi sebelum berangkat.
+• Target 8 kg hanyalah panduan. Tenda dan kantong tidur diperlukan jika ingin tidur di camp. Bawa air dan mi untuk memasak. Tidak ada syarat berat minimum untuk berangkat.
+• Saat bermain, buka Ransel. Tab Konsumsi & logistik berisi makanan, minuman, dan sumber daya headlamp dengan tombol Pakai. Tab Peralatan menampilkan perlengkapan yang dibawa.
+• Di warung, angka × menunjukkan jumlah barang yang sudah kamu miliki. Ketuk harga untuk membeli satu lagi.
+
+MAIN BERSAMA DI WI-FI LOKAL
+
+Satu regu bisa berisi hingga empat pemain termasuk tuan rumah. Cukup satu komputer yang menjalankan server. Pemain lain bergabung lewat peramban, termasuk dari HP pada jaringan yang sama.
+
+1. Gunakan jaringan pribadi yang tepercaya. Ekstrak seluruh ZIP ke satu folder. Tuan rumah perlu Node.js versi modern, tersedia dari https://nodejs.org/ jika belum terpasang.
+2. Di Windows, klik dua kali “Mulai Mabar.cmd”. Pada sistem lain, buka terminal di folder game dan jalankan node host.cjs.
+3. Biarkan jendela server terbuka. Buka alamat pertama yang muncul di komputer tuan rumah. Pilih nama dan mulai mendaki. Berangkatlah lebih dahulu untuk menetapkan rute, jenis permainan, mode, dan musim regu.
+4. Berikan alamat Wi-Fi lengkap yang muncul di jendela tersebut kepada teman, termasuk bagian ?regu= di belakangnya. Jika ada beberapa alamat, gunakan yang sesuai dengan jaringan Wi-Fi bersama. Alamat 127.0.0.1 hanya untuk komputer tuan rumah.
+5. Teman membuka alamat itu di peramban dan memulai pendakian. Gunakan nama yang berbeda. Tombol radio menampilkan jumlah pemain, nama, dan jarak relatif mereka.
+6. Kirim sinyal untuk memberitahu posisi. Dalam jarak 20 meter, pilih Semangati untuk menambah stamina dan ketenangan teman. Peta menampilkan titik hijau untuk anggota regu.
+7. Tekan Ctrl+C di jendela server untuk mengakhiri sesi. Tautan undangan berubah setiap kali server dijalankan.
+
+Server hanya menyajikan game dan menyimpan keadaan sesi di memori. Nama karakter, posisi, dan sinyal terlihat oleh regu. Bagikan tautan hanya kepada teman. Jangan meneruskan port ke internet. Jika perangkat tidak bisa tersambung, periksa apakah jaringan membolehkan komunikasi antarperangkat dan apakah koneksi Node.js pada jaringan pribadi diizinkan. Server memakai port 8791.
+
+Regu berbagi jalur, posisi, gerakan lompat, lampu, dan sinyal. Gunakan peluncur dan host.cjs yang disertakan dalam versi 2.3. Inventaris, jam permainan, interaksi, pilihan cerita, penampakan, dan akhir setiap pendaki dihitung terpisah. Menjeda permainan hanya menjeda pendakianmu. Simpanan pada alamat LAN dan HTML lokal terpisah.
+
+KONTROL
+
+WASD atau tombol panah     Berjalan mengikuti arah kamera
+Space                     Lompat, biaya 3 stamina. Tunggu sampai mendarat.
+Shift                     Tahan untuk berlari
+Ctrl kiri / kanan         Kunci atau lepas kamera mouse
+Seret mouse               Memutar kamera
+Roda mouse                Mengatur jarak kamera orang ketiga
+C                         Beralih kamera orang pertama dan ketiga
+R                         Memulai atau menghentikan jalan otomatis
+E                         Berinteraksi atau membuka kembali pilihan
+F                         Mengatur headlamp
+B / M / J                 Membuka ransel, peta, atau jurnal
+P                         Memotret objek jurnal atau mengambil foto di Foto Bebas
+V                         Membuka atau menutup Foto Bebas
+Esc                       Menjeda permainan atau menutup panel
+
+Saat kamera terkunci, gerakkan mouse tanpa menahan tombol. Titik kecil di tengah menandakan kamera terkunci. Esc dan panel permainan melepaskan kursor. Tekan Ctrl lagi untuk mengunci. Jika peramban memblokir akses, tahan tombol kanan atau tengah mouse dan seret. Kontrol lompat dinonaktifkan di dalam tenda dan saat tantangan jembatan berlangsung.
+
+Di HP, ketuk Lompat di samping Lari. Gerakkan joystick kiri dan seret sisi kanan layar untuk melihat sekitar. Tahan Lari untuk berlari. Ketuk tombol mata untuk mengganti kamera. Tombol jejak kaki mengaktifkan jalan otomatis. Peta dan jurnal juga tersedia di menu jeda.
+
+PETUNJUK TANPA BOCORAN
+
+• Tekan R untuk mendekati meja registrasi. Tekan E atau Bicara untuk melapor. Lanjutkan dengan R setelah setiap perhentian. Gerak manual menghentikan jalan otomatis.
+• Di jembatan angin mode Cerita, tahan A atau D, panah kiri atau kanan, atau tombol di layar untuk menjaga penanda di tengah. Jika hampir terjatuh, kamu akan kembali ke tepi dan kehilangan 2 menit. Tali pengaman menambah 5 menit dan memungkinkanmu menyeberang tanpa tantangan.
+• Di Batu Antena, jika radio dapat menerima sinyal, geser penyetel atau gunakan tombol − dan +. Ikuti kekuatan sinyal, lalu pilih Kunci Sinyal.
+• Jika menutup pilihan di simpang, tekan E atau Periksa. Buka jurnal untuk membaca petunjuk yang sudah ditemukan.
+• Dalam mode Horor, matikan headlamp dan berhenti bergerak selama tiga detik saat sosok putih muncul. Fitur bisikan memakai suara lokal perangkat atau efek sintesis jika suara lokal tidak tersedia. Kualitas pengucapan nama dapat bervariasi. Kurangi efek horor tersedia di Pengaturan.
+• Ketika hujan, berjalanlah dengan hati-hati. Berlari di bagian licin dapat membuatmu terpeleset. Di mode Cerita, pilih berteduh di pondok atau teruskan perjalanan dengan risiko kehilangan suhu tubuh dan stamina.
+• Belanja di Pos 2 atau Pos 3. Sisakan satu porsi air dan satu bungkus mi jika ingin memasak di camp.
+• Pilih Kelola Camp. Pasang alas, tiang, dan pasak untuk mendirikan tenda. Masuk dan tekan E untuk membuka pilihan tidur atau keluar. Tidur memerlukan kantong tidur. Memasang tenda memakan waktu 3 menit, memasak 8 menit, dan tidur 20 menit dalam permainan.
+• Capai puncak sebelum pukul 05.45 untuk mendapatkan pencapaian fajar. Hasil cerita ditentukan oleh pilihanmu, terpisah dari jam tiba. Jika tersesat, gunakan Ulangi dari Camp untuk mencoba lagi.
+• Gunakan menu jeda untuk kembali ke jalur atau mengulang dari checkpoint. Buka jurnal di layar hasil untuk membaca kembali catatan pendakian.
+
+FOTO DAN ALBUM
+
+• Saat mendaki, ketuk ikon kamera di kanan atas atau tekan V. Waktu berhenti selama Foto Bebas aktif. Geser layar untuk menentukan sudut, gunakan penggeser untuk memperbesar, lalu sentuh tombol rana atau tekan P. Ikon mata atau C mengganti sudut pandang. Tombol kisi membantu membingkai foto.
+• Foto Bebas tidak dihitung sebagai lima foto jurnal. Untuk foto jurnal, ketuk nama objek saat tombol kamera muncul di dekatnya, atau tekan P di luar Foto Bebas. Di puncak, potret pendaki otomatis masuk album setelah adegan matahari terbit atau saat kamu melihat hasilnya.
+• Buka Album perjalanan lewat ikon foto di menu utama, jurnal, atau layar hasil. Pilih foto untuk membuka ukuran penuh dan mengunduh JPG. Album menyimpan hingga 12 foto terbaru sesuai kapasitas penyimpanan lokal. Unduh foto favorit sebelum terhapus oleh foto baru atau reset progres. Foto tidak dikirim ke server regu.
+
+PENYIMPANAN DAN PERFORMA
+
+Progres, pencapaian, rekor, pengaturan, dan akhir cerita disimpan dalam penyimpanan lokal peramban jika tersedia. Saat pendakian selesai, simpanan aktif dihapus. Gunakan peramban, profil, alamat, serta lokasi file yang sama untuk melanjutkan. Untuk memakai simpanan versi lama, pertahankan nama file dan lokasinya. Simpanan versi 2.0, 2.1 dan 2.2 tetap memakai mode yang dipilih. Posisi lompatan dan kunci kamera tidak disimpan. Simpanan yang dibuat sebelum fitur cerita dibuka sebagai pendakian Klasik.
+
+CADANGAN PROGRES
+
+Di menu utama, buka Pengaturan dan gulir ke Cadangan progres. Ekspor akan mengunduh berkas JSON berisi nama, perjalanan dan pos penyimpanan, pencapaian, rekor, akhir cerita serta album. Pengaturan perangkat dan kode regu tidak ikut disalin. Simpan berkas ini secara pribadi.
+
+Untuk memindahkan permainan, buka Pengaturan di perangkat tujuan, pilih Impor lalu buka JSON tadi. Periksa nama, lokasi dan jumlah foto. Gunakan Unduh progres saat ini untuk menyimpan salinan sebelum mengganti progres. Tekan Pulihkan untuk mengonfirmasi, atau Batal untuk membiarkannya tetap seperti semula. Jika simpanan lama belum muncul setelah mengganti versi, buka HTML baru di lokasi, nama file, dan profil peramban tempat versi lama dimainkan sebelum mengekspor.
+
+Pilih kualitas Rendah jika gerakan terasa berat. Bayangan dinamis headlamp aktif pada kualitas Sedang dan Tinggi. Kualitas gambar turun secara otomatis saat laju gambar rendah. Jalur dan kondisi alam merupakan simulasi fiktif dalam permainan.
+
+KODE SUMBER DAN PENGUJIAN
+
+Sumber game dan seluruh tekstur yang dipakai HTML tersedia di folder sumber. Panduan Tekstur.md menjelaskan nama aset, pengaturan UV, dan cara impor material.
+
+Di folder sumber, jalankan npm ci lalu npm run build. Hasilnya berada di ../outputs/Pendaki Terakhir.html. Koneksi internet digunakan untuk mengunduh dependensi pengembangan yang belum tersedia. Untuk memperbarui game mabar, salin HTML hasil build ke sebelah host.cjs di folder utama.
+
+Uji otomatis menggunakan Playwright dan Chromium. Untuk memasang peramban pengujian, jalankan node node_modules/playwright-core/cli.js install chromium di folder sumber. Jalankan npm test untuk simulasi rute, kontrol, orientasi layar, cerita, album, unduhan foto, dan uji HTML rilis. Jalankan npm run test:lan untuk uji empat sesi Chromium dengan server sementara di 127.0.0.1. Pengujian alur menggunakan waktu dipercepat, dan kontrol HP menggunakan emulasi sentuh.
+
+Gambar di menu, kartu rute, pemilih karakter, peralatan, material, pohon serta panorama dihasilkan melalui imagegen. Sumber memuat tujuh aset WebP dan cadangan ikon SVG. Catatan material dan prompt tersedia di Panduan Tekstur.md. Model 3D dan efek suara dibuat secara prosedural. Lisensi Three.js, Lucide, Anton, dan Plus Jakarta Sans tercantum di bagian akhir HTML.
+

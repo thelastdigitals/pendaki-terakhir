@@ -1,0 +1,1146 @@
+/* Pendaki Terakhir 2.2 — token, komponen, dan adaptasi landscape */
+:root {
+  --glass: rgba(13, 20, 32, 0.76);
+  --edge: rgba(255, 255, 255, 0.12);
+  --gold: #fbbf24;
+  --amber: #f59e0b;
+  --muted: #cbd5e1;
+  --cream: #fff9eb;
+  --round: 16px;
+  --blur: blur(14px);
+  --glow: 0 3px 22px rgb(245 158 11 / 24%);
+  --speed: 180ms;
+}
+#stage {
+  font-variant-numeric: tabular-nums;
+}
+.glass,
+.modal,
+#home aside,
+#hud .tool,
+.beamHUD,
+.viewTools .square,
+.square.pause,
+.bagTop,
+.lowprofile {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--round);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow:
+    0 7px 26px #0003,
+    inset 0 1px 0 #ffffff08;
+}
+.dimmer {
+  background: rgba(1, 7, 15, 0.58);
+  backdrop-filter: blur(7px);
+}
+.modal {
+  background: linear-gradient(126deg, #3450634a, transparent 54%), var(--glass);
+  border-radius: 18px;
+}
+.modal .content p,
+.modal .content .desc,
+.modal .content small,
+.planGrid .route small,
+.content .line small,
+.modal .content .char small,
+.modal .content .pack small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.modal .content .warn {
+  color: #ffce7a;
+}
+.modal .content .radioUnit #rxText {
+  font-size: 13px;
+}
+button {
+  transition:
+    background var(--speed),
+    border-color var(--speed),
+    box-shadow var(--speed),
+    translate var(--speed),
+    color var(--speed);
+}
+button.main,
+.modal .main,
+#home .actions .main {
+  background: linear-gradient(110deg, #ffd064, var(--gold) 54%, var(--amber));
+  border-color: #ffdc89;
+  color: #211805;
+  box-shadow: var(--glow);
+  font-weight: 850;
+}
+#home [data-a='continue'] {
+  box-shadow:
+    0 0 26px #f9b12549,
+    inset 0 1px 0 #ffe49a;
+}
+@media (hover: hover) {
+  #stage button:not(:disabled):hover {
+    translate: 0 -2px;
+    border-color: #fee5ae8f;
+    box-shadow:
+      0 5px 18px #040a1666,
+      inset 0 0 16px #ffe9b611;
+  }
+  #stage button:is(.main, .selected, .lit):hover {
+    border-color: #fff1b2;
+    box-shadow: 0 4px 24px #f9b52f4d;
+  }
+  #stage button.main:hover {
+    background: linear-gradient(110deg, #ffda84, #ffb323);
+  }
+}
+#stage button:not(:disabled):active {
+  translate: 0 0;
+}
+#home h1 {
+  color: #fff9e8;
+  mask-image: none;
+  -webkit-mask-image: none;
+  letter-spacing: 0.009em;
+  text-shadow:
+    0 3px 0 #ba925b6e,
+    0 6px 21px #020812a8,
+    0 1px 4px #0008;
+}
+#home .actions label,
+#home .actions button:not(.main) {
+  background: #0d1420a8;
+  backdrop-filter: var(--blur);
+  border-radius: 14px;
+}
+#home .actions .main {
+  border-radius: 14px;
+}
+#home aside {
+  padding: 15px 19px 16px;
+  bottom: max(3.7cqh, var(--sb));
+}
+#home .trailhead {
+  color: #fff5db;
+  margin-bottom: 13px;
+}
+#home .trailhead span {
+  color: var(--muted);
+}
+#home .pt b {
+  color: #ffcf66;
+}
+#home .ridge > span {
+  font-size: 12px;
+}
+.modal .content button.selected,
+.modal .content button[aria-pressed='true'] {
+  color: #ffd16b;
+  border-color: var(--gold);
+  background: linear-gradient(120deg, #fbbf2428, #fbbf2410);
+  box-shadow:
+    inset 0 0 0 1px #fbbf2459,
+    0 0 18px #fbbf2412;
+}
+.modal .content .route.selected {
+  box-shadow:
+    inset 3px 0 0 var(--gold),
+    inset 0 0 18px #ffb41b12;
+}
+.modal .content .choice.selected svg {
+  color: var(--gold);
+  stroke-width: 2.3;
+}
+.modal .gridchars button.char.selected {
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 0 0 1px var(--gold),
+    0 0 0 1px var(--gold),
+    0 0 22px #fbbf242a;
+}
+.gridchars .char b {
+  color: #ffda85;
+  background: #ffc94a17;
+  border: 1px solid #ffce713d;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.modal .gridchars .char small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.modal[data-panel='pack'] {
+  width: min(100%, 854px);
+}
+.loadScale > div:first-child,
+.bagLoad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.loadScale strong,
+.loadScale svg,
+.bagLoad svg {
+  color: var(--gold);
+}
+.loadScale strong {
+  font-size: 17px;
+}
+.loadScale span,
+.bagLoad span {
+  margin-left: auto;
+  font-weight: 700;
+  color: #e6edf5;
+}
+.loadGauge {
+  margin: 10px 0 5px;
+  height: 7px;
+  border-radius: 5px;
+  background: #ffffff21;
+  overflow: hidden;
+}
+.loadGauge i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ffce55, #f59e0b);
+}
+.overweight .loadGauge i {
+  background: #fb8e56;
+}
+.overweight strong {
+  color: #ffb587;
+}
+.pack button.item {
+  align-items: center;
+  min-width: 0;
+}
+.pack .item small {
+  font-size: 12px !important;
+}
+.pack button.item.selected {
+  color: #fff1ce;
+}
+.pack button.item.selected i {
+  color: #37240c;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.modal[data-panel='pause'] .stack .main {
+  min-height: 53px;
+}
+[data-panel='pause'] [data-a='home'] {
+  color: #d0dae5;
+}
+[data-panel='pause'] [data-a='retry'] {
+  color: #ffdd99;
+}
+.modal[data-panel='inventory'] {
+  width: min(100%, 736px);
+}
+[data-panel='inventory'] .content {
+  padding-top: 0;
+}
+.bagTop {
+  position: sticky;
+  top: 0;
+  padding: 18px 0 13px;
+  background: #101d2bf2;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 6px 12px #0b14233b;
+}
+.bagLoad {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 15px;
+}
+.bagLoad span {
+  color: #86e7bd;
+}
+.bagTop .allmeters {
+  margin: 0;
+  border: none;
+  gap: 8px 15px;
+  padding: 14px 0 18px;
+}
+.bagTop em {
+  color: var(--muted);
+  font-style: normal;
+}
+.bagTop .tab {
+  min-height: 44px;
+  gap: 7px;
+}
+.bagRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+.bagRows .line {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  gap: 8px;
+  padding: 12px 0;
+}
+.bagRows .line .miniBtn {
+  padding: 7px 12px;
+  background: #ffbf2414;
+  color: #ffd17b;
+  border-color: #ffca6a66;
+}
+.bagRows .line .grow small {
+  font-size: 12px;
+}
+.bagRows p {
+  grid-column: 1/-1;
+  padding-top: 10px;
+}
+.radar {
+  fill: #52fff934;
+  stroke: #7efffc;
+  stroke-width: 1.5;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: radar 1.85s ease-out infinite;
+}
+@keyframes radar {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+#hud .quest {
+  border-left: 3px solid var(--gold);
+}
+.quest small {
+  color: #ffd369;
+}
+#hud .meta,
+#hud .quest {
+  background: #0d1420d9;
+}
+#hud .meta small,
+#air {
+  color: #d5dfeb;
+}
+#meterBox {
+  background: #0d1420db;
+}
+#meterBox > div.low {
+  color: #ff776e;
+  animation: lowStat 1.2s ease-in-out infinite;
+}
+#meterBox > div.low > div {
+  background: #ef444449;
+}
+#meterBox > div.low i {
+  min-width: 2px;
+}
+@keyframes lowStat {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 #ff626200);
+  }
+  50% {
+    color: #ffaba2;
+    filter: drop-shadow(0 0 5px #ff3c3c);
+  }
+}
+#hud .tool {
+  border-radius: 14px;
+}
+#hud .tool.lit,
+#hud .viewTools .square.lit {
+  background: linear-gradient(#ffbf242b, #ffbf2414), #111927df;
+  border-color: #f9c343d9;
+  color: #ffcf62;
+  box-shadow: 0 0 14px #ffbc2724;
+}
+#hud .tool.lit kbd {
+  color: #211600;
+  background: #ffca51;
+  border-color: #ffda91;
+}
+#hud .tool.weary {
+  color: #ff9387;
+  border-color: #e4655d;
+}
+#hud .tool:disabled {
+  opacity: 0.7;
+}
+#aimDot {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff9dc;
+  box-shadow:
+    0 0 0 1px #0b15249c,
+    0 0 0 5px #ffffff20,
+    0 0 12px #000a;
+}
+.freeLook #aimDot {
+  display: block;
+}
+#hud .square {
+  border-radius: 50%;
+}
+#hud .tool small {
+  font-weight: 700;
+}
+#hud #compass {
+  color: #fff9ed;
+  text-shadow: 0 1px 7px #000;
+}
+#hud #tips {
+  color: white;
+  font-weight: 650;
+}
+#hud .lowprofile {
+  padding: 9px 7px 10px;
+  bottom: var(--safe);
+}
+#hud .lowprofile .mini {
+  padding-bottom: 18px;
+}
+@media (pointer: fine) and (min-height: 521px) and (min-width: 721px) {
+  #hud .tool {
+    width: clamp(48px, 4.35cqw, 65px);
+    min-height: 62px;
+    gap: 7px;
+  }
+  #hud #tools {
+    gap: clamp(4px, 0.5cqw, 8px);
+  }
+  #hud .tool small {
+    font-size: clamp(9px, 0.8cqw, 12px);
+  }
+  #hud .lowprofile {
+    width: min(24cqw, 363px);
+  }
+  #hud #tips {
+    bottom: calc(var(--safe) + 94px);
+    font-size: 12px;
+    max-width: 60cqw;
+    line-height: 1.5;
+  }
+  #hud #prompts {
+    bottom: calc(var(--safe) + 102px);
+  }
+  #hud #danger:not(:empty) {
+    bottom: calc(var(--safe) + 100px);
+  }
+}
+@media (pointer: fine) and (min-height: 521px) and (min-width: 721px) and (max-width: 1139px) {
+  #hud .lowprofile {
+    display: none;
+  }
+  #hud #tips,
+  #hud #prompts,
+  #hud #danger:not(:empty) {
+    bottom: calc(var(--safe) + 93px);
+  }
+  #hud #tips {
+    max-width: 57cqw;
+  }
+}
+@media (pointer: coarse), (max-height: 520px), (max-width: 720px) {
+  #hud #tools [data-a='jump'] {
+    position: absolute;
+    bottom: 63px;
+    right: 74px;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    min-height: 0;
+  }
+  #hud #tools [data-a='jump'] svg {
+    color: #fdd46f;
+  }
+  #hud #tools [data-a='jump'] small {
+    font-size: 10px;
+  }
+  #hud #tools [data-a='light'],
+  #hud #tools [data-a='inventory'],
+  #hud #tools [data-a='auto'] {
+    display: flex;
+  }
+  #hud #tools [data-a='lock'],
+  #hud #tools [data-a='map'],
+  #hud #tools [data-a='journal'] {
+    display: none;
+  }
+}
+@container game (orientation:landscape) and (max-height:600px) {
+  #home aside {
+    padding: 9px 10px 11px;
+    bottom: max(3.5cqh, var(--sb));
+    width: 36.7cqw;
+    right: max(var(--sr), 2.6cqw);
+  }
+  #home .trailhead {
+    margin-bottom: 7px;
+  }
+  #home .ridge > span,
+  #home .pt b {
+    font-size: 9.5px;
+  }
+  #home .ridge {
+    height: 9cqh;
+  }
+  #home .profile {
+    padding-inline: 15px;
+  }
+  #home .pt i {
+    height: 6px;
+    width: 6px;
+  }
+  .modal .content :is(p, .desc, small),
+  .modal .content .line small,
+  .modal .content .char small,
+  .modal .planGrid .route small,
+  .modal .content #rxText,
+  .modal .content .planGrid .desc:first-of-type {
+    font-size: 12px;
+    line-height: 1.36;
+  }
+  .modal .content .planGrid .route {
+    min-height: clamp(48px, 15.8cqh, 70px);
+  }
+  .modal .gridchars .char b {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .modal .gridchars .char small {
+    padding: 0 6px;
+    line-height: 1.33;
+  }
+  .planGrid .route span {
+    flex: 1;
+  }
+  .modal[data-panel='pack'] .pack .item {
+    min-height: 46px;
+    padding: 5px 7px;
+  }
+  .modal .content .pack .item small {
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  .loadScale > div:first-child {
+    font-size: 12px;
+  }
+  .loadScale strong {
+    font-size: 14px;
+  }
+  .loadGauge {
+    height: 5px;
+    margin-top: 6px;
+  }
+  .pack button.item {
+    gap: 8px;
+  }
+  .modal[data-panel='pause'] .stack .main {
+    min-height: 43px;
+  }
+  .bagTop {
+    padding: 9px 0;
+  }
+  .bagTop .allmeters {
+    padding: 7px 0 10px;
+    justify-content: space-between;
+  }
+  .bagTop em {
+    display: none;
+  }
+  .bagTop .tab {
+    min-height: 38px;
+    padding: 6px;
+  }
+  .bagRows .line {
+    padding: 7px 0;
+  }
+  .bagRows {
+    gap: 1px 19px;
+  }
+  .bagLoad {
+    font-size: 13px;
+  }
+  #hud .tool,
+  #hud .glass {
+    border-radius: 14px;
+  }
+  #hud .lowprofile {
+    display: none;
+  }
+  #hud .tool:not([data-a='jump']) small {
+    font-size: 10px;
+  }
+  #hud #tips {
+    font-size: 12px;
+  }
+}
+@container game (orientation:landscape) and (max-height:355px) {
+  #hud #tools [data-a='jump'] {
+    width: 51px;
+    height: 51px;
+    bottom: 53px;
+    right: 65px;
+  }
+  #hud #tools [data-a='jump'] small {
+    font-size: 9px;
+  }
+  .modal .content .planGrid .route small {
+    font-size: 12px;
+  }
+  .modal .content .planGrid .route {
+    min-height: 42px;
+  }
+  .modal .content .gridchars .char b {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+  .modal .content .gridchars .char small {
+    line-height: 1.28;
+  }
+}
+@container game (max-width:760px) {
+  .modal .content .planGrid .route .grade {
+    display: none;
+  }
+  .modal .content .planGrid .route small {
+    line-height: 1.25;
+  }
+}
+@container game (max-width:550px) {
+  .bagTop .tab svg {
+    display: none;
+  }
+  .bagTop .tab {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .bagTop em {
+    display: none;
+  }
+  .bagRows {
+    grid-template-columns: 1fr;
+  }
+  .bagTop .allmeters {
+    gap: 8px 14px;
+  }
+  .loadScale > div:first-child {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .modal .planGrid .route small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  @container game (orientation:landscape) and (min-height:356px) and (max-height:600px) {
+    #hud #meterBox {
+      top: auto;
+      bottom: calc(var(--foot) + clamp(88px, 26cqh, 114px) + 22px);
+      left: calc(var(--left) + 5px);
+    }
+  }
+}
+@container game (orientation:landscape) and (max-height:450px) {
+  .modal[data-panel='inventory'] .bagRows .line {
+    padding: 5px 0;
+  }
+  .bagTop .allmeters {
+    padding: 6px 0;
+  }
+  .modal .content .bagRows .line small {
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .modal .content .pack .item small {
+    font-size: 12px !important;
+  }
+}
+@container game (orientation:landscape) and (min-width:675px) and (max-width:765px) {
+  #home .trailhead span {
+    display: none;
+  }
+  #home .trailhead {
+    margin-bottom: 10px;
+  }
+  #home .ridge > span {
+    font-size: 9px;
+  }
+}
+
+/* Peralatan bergambar */
+.itemArt {
+  display: block;
+  width: 51px;
+  height: 51px;
+  flex: none;
+  filter: drop-shadow(0 3px 3px #0004);
+}
+[data-panel='pack'] .kitTools {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+}
+.kitTools .loadScale {
+  flex: 1;
+}
+.kitTools .suggest {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 7px 14px;
+  color: #ffda7d;
+  border-color: #ffc35379;
+  background: #fbbf2410;
+}
+.kitTools .suggest svg {
+  width: 17px;
+}
+.modal[data-panel='pack'] {
+  width: min(100%, 945px);
+}
+[data-panel='pack'] .pack {
+  gap: 9px;
+}
+.modal .content .pack button.item {
+  position: relative;
+  border-radius: 14px;
+  gap: 10px;
+  padding: 11px 9px;
+  background: #101e2bcb;
+  min-height: 88px;
+}
+.modal .content .pack button.item.selected {
+  background: linear-gradient(130deg, #2c526862, #11192269);
+  box-shadow: inset 0 0 0 1px #fff1cc05;
+  border-color: #d6a241a6;
+}
+.modal .content .pack button.item:hover {
+  border-color: var(--gold);
+}
+.modal .pack .item .gearCopy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.gearCopy b {
+  font-size: 14px;
+  color: #fffaf1;
+  line-height: 1.4;
+  padding-right: 16px;
+}
+.modal .content .pack .gearCopy small {
+  margin: 3px 0 0;
+  line-height: 1.3;
+  font-size: 12px;
+}
+.gearRule {
+  color: #ffcf75;
+}
+.modal .pack .item .gearCopy .gearUse {
+  color: #b6dacf;
+}
+.modal .pack .item i {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  width: 17px;
+  height: 17px;
+}
+.modal .pack .item:not(.selected) .itemArt {
+  opacity: 0.7;
+}
+.modal .pack .item:not(.selected) i {
+  background: #090f18;
+  border-color: #9eb1c0a6;
+}
+.modal .pack .item:not(.selected) .gearRule {
+  color: var(--muted);
+}
+.modal[data-panel='pack'] footer {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+}
+.gearHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e1e9ef;
+  font-size: 13px;
+  line-height: 1.48;
+}
+.gearHint svg {
+  color: var(--gold);
+  flex: none;
+}
+.gearRow .itemArt {
+  width: 43px;
+  height: 43px;
+  flex: none;
+}
+.gearRow em {
+  font-weight: 600;
+  font-size: 12px;
+  color: #c6d5de;
+  font-style: normal;
+}
+.gearRow .miniBtn {
+  flex: none;
+}
+.recipeStock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  background: #0d1526a6;
+  border-radius: 14px;
+  padding: 5px 0;
+  margin: 12px auto;
+}
+.recipeStock .itemArt {
+  width: 40px;
+  height: 40px;
+}
+.recipeStock svg:not(.itemArt) {
+  color: var(--gold);
+  margin: 0 7px;
+}
+@container game (min-width:900px) and (min-height:601px) and (max-height:805px) {
+  .modal .content .pack button.item {
+    min-height: 77px;
+    padding-block: 7px;
+  }
+  .modal[data-panel='pack'] header,
+  .modal[data-panel='pack'] footer {
+    padding-block: 13px;
+  }
+  .modal[data-panel='pack'] .content {
+    padding-block: 15px;
+  }
+}
+@container game (max-width:899px) and (min-height:601px) {
+  [data-panel='pack'] .pack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kitTools .loadScale span {
+    display: none;
+  }
+}
+@container game (max-width:560px) {
+  .modal[data-panel='pack'] footer {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .modal .content .pack button.item {
+    flex-direction: column;
+    padding: 8px 5px;
+    text-align: center;
+    gap: 4px;
+  }
+  .modal .pack .item .gearCopy {
+    align-items: center;
+  }
+  .modal .pack .gearCopy b {
+    padding: 0;
+    font-size: 13px;
+  }
+  .modal .pack .gearRule {
+    display: block;
+    font-size: 12px;
+  }
+  .modal .pack .kitTools {
+    gap: 6px;
+  }
+  .kitTools .suggest {
+    font-size: 11px;
+    gap: 4px;
+    padding: 7px;
+  }
+}
+@container game (orientation:landscape) and (max-height:600px) {
+  .modal[data-panel='pack'] {
+    width: min(100%, 904px);
+  }
+  [data-panel='pack'] .pack {
+    gap: 6px;
+  }
+  [data-panel='pack'] .kitTools {
+    gap: 15px;
+  }
+  .kitTools .suggest {
+    padding: 5px 12px;
+    min-height: 36px;
+  }
+  .modal .content .pack button.item {
+    padding: 5px 7px;
+    gap: 5px;
+    min-height: 45px;
+    border-radius: 11px;
+  }
+  .pack .itemArt {
+    width: 36px;
+    height: 36px;
+  }
+  .modal .pack .gearCopy b {
+    font-size: 12px;
+    padding-right: 12px;
+    line-height: 1.22;
+  }
+  .modal .pack .gearCopy small {
+    line-height: 1.18;
+    margin-top: 1px;
+  }
+  .modal .pack .item i {
+    top: 6px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+  .modal .pack .gearCopy .gearUse,
+  .modal .pack .gearRule {
+    display: none;
+  }
+  .modal[data-panel='pack'] footer {
+    grid-template-columns: 1.65fr 1fr;
+    gap: 12px;
+  }
+  .gearHint {
+    font-size: 12px;
+    line-height: 1.32;
+    gap: 8px;
+  }
+  .gearRow .itemArt {
+    width: 33px;
+    height: 33px;
+  }
+  .gearRow .miniBtn {
+    min-height: 37px;
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .gearRow b {
+    font-size: 12px;
+  }
+  .gearRow .grow {
+    min-width: 0;
+  }
+  [data-panel='pack'] .loadScale span {
+    display: none;
+  }
+}
+@container game (orientation:landscape) and (max-height:600px) and (min-width:710px) {
+  .modal .content .pack {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container game (orientation:landscape) and (max-height:600px) and (max-width:709px) {
+  .modal .content .pack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .modal .content .pack button.item {
+    flex-direction: row;
+    text-align: left;
+  }
+  .modal .pack .item .gearCopy {
+    align-items: flex-start;
+  }
+  .modal .pack .item .gearCopy b {
+    font-size: 11.5px;
+  }
+  .bagRows .gearRow .itemArt {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+/* Panduan dengan ilustrasi besar, pilihan ransel tidak berubah. */
+.modal[data-panel='gearBook'] {
+  width: min(100%, 895px);
+}
+.gearBook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.gearBook .line {
+  background: #ffffff06;
+  padding: 11px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  position: relative;
+  gap: 11px;
+}
+.gearBook .line b {
+  display: block;
+  padding-right: 49px;
+  color: var(--cream);
+}
+.gearBook .line small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.gearBook .itemArt {
+  width: 65px;
+  height: 65px;
+}
+.gearWeight {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  color: #f4bf59;
+  font-size: 12px;
+  font-weight: 650;
+}
+[data-panel='gearBook'] .content h3 {
+  color: var(--gold);
+}
+.kitTools .guideBtn {
+  font-size: 13px;
+  min-height: 44px;
+  padding: 7px 14px;
+}
+[data-panel='pack'] .kitTools {
+  gap: 10px;
+}
+[data-panel='pack'] .loadScale {
+  margin-right: 10px;
+}
+@container game (max-width:740px) {
+  [data-panel='pack'] .kitTools {
+    gap: 6px;
+  }
+  [data-panel='pack'] .kitTools button {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .gearBook .line {
+    gap: 6px;
+    padding: 8px;
+  }
+  .gearBook .itemArt {
+    width: 46px;
+    height: 46px;
+  }
+  .gearBook .line .grow small {
+    line-height: 1.38;
+  }
+}
+@container game (max-width:600px) {
+  .gearBook {
+    grid-template-columns: 1fr;
+  }
+  [data-panel='pack'] .loadScale {
+    margin-right: 3px;
+  }
+  .kitTools .loadScale svg {
+    display: none;
+  }
+  .kitTools .loadScale strong {
+    font-size: 13px;
+  }
+  .kitTools .loadScale > div:first-child {
+    gap: 4px;
+  }
+}
+@container game (max-height:600px) and (orientation:landscape) {
+  .modal[data-panel='pack'] .content {
+    padding-block: 0 4px;
+    scroll-padding-top: 52px;
+  }
+  .modal[data-panel='pack'] .content .pack .item {
+    min-height: 44px;
+    padding-block: 3px;
+  }
+  [data-panel='pack'] .kitTools {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #101e2bf7;
+    padding-block: 6px;
+  }
+  [data-panel='pack'] .pack {
+    margin-top: 3px;
+    gap: 5px;
+  }
+  [data-panel='pack'] .kitTools button {
+    min-height: 35px;
+    height: 35px;
+  }
+  [data-panel='pack'] .kitTools svg {
+    width: 16px;
+  }
+  .gearBook .itemArt {
+    width: 53px;
+    height: 53px;
+  }
+  .gearBook .line small {
+    font-size: 12px;
+  }
+  .gearBook .line b {
+    font-size: 13px;
+  }
+  .gearWeight {
+    font-size: 11px;
+    top: 10px;
+  }
+}
+@container game (max-height:380px) and (orientation:landscape) {
+  .modal[data-panel='pack'] :is(header, footer) {
+    padding-block: 5px;
+  }
+  .modal[data-panel='pack'] .kitTools {
+    padding-block: 3px;
+  }
+  .modal[data-panel='pack'] .content .pack .item {
+    min-height: 40px;
+    padding-block: 2px;
+  }
+  .modal[data-panel='pack'] .itemArt {
+    width: 32px;
+    height: 32px;
+  }
+  .modal[data-panel='pack'] .pack {
+    margin-top: 1px;
+    gap: 4px;
+  }
+}
+@container game (max-width:480px) {
+  [data-panel='pack'] .kitTools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  [data-panel='pack'] .loadScale {
+    grid-column: 1/-1;
+  }
+}

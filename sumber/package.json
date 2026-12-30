@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.97.0",
+    "playwright-core": "^1.49.1",
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  },
+  "name": "pendaki-terakhir",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs --test && node controls.cjs && node test.cjs && node mobile.cjs && node wates.cjs && node story.cjs && node backup.cjs && node release.cjs",
+    "test:lan": "node build.cjs && node lan.cjs"
+  }
+}

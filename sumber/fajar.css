@@ -1,0 +1,320 @@
+/* Fajar di Prau — tata letak bersama untuk layar biasa dan panggung HP yang diputar. */
+:root {
+  --gold: #ffc25a;
+  --amber: #ffa62b;
+  --glass: rgba(8, 20, 31, 0.81);
+  --edge: #cfdeeb30;
+  --muted: #d0dae4;
+  --line: #c4dcf02e;
+}
+#home {
+  background:
+    linear-gradient(90deg, #030914c9 0%, #050f1d7d 24%, transparent 52%),
+    linear-gradient(0deg, #050c1bad, transparent 20%),
+    var(--art-menu) 51% 52% / cover no-repeat,
+    #060f1c;
+}
+#home .brand,
+#home .trailhead svg,
+.modal .over {
+  color: #ffca72;
+}
+#home .brand i {
+  opacity: 0.7;
+}
+#home h1 {
+  color: #fff8e9;
+  letter-spacing: 0.018em;
+  text-shadow:
+    0 3px 10px #04102163,
+    0 12px 29px #030d1a70;
+}
+#home h1 span {
+  color: #ffd188;
+  background: linear-gradient(175deg, #ffe7b8 10%, #ffc46f 64%, #f59c35);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+#home .subtitle {
+  color: #ffebc4;
+}
+#home .subtitle b {
+  color: #ffda94;
+  border-color: #ffcb7c66;
+}
+#home .subtitle i {
+  background: #ffc46f;
+}
+#home .actions .main,
+.modal button.main,
+button.main {
+  background: linear-gradient(110deg, #ffdb89, #ffbd56 58%, #fca12c);
+  box-shadow:
+    0 5px 25px #f99a332b,
+    inset 0 1px 0 #fff6;
+  border-color: #ffd588;
+  color: #211400;
+}
+#home .actions label,
+#home .actions button:not(.main),
+#home .corner button {
+  background: #0b192b98;
+  border-color: #d3e3f33b;
+  box-shadow:
+    inset 0 1px 0 #fff1,
+    0 4px 16px #0002;
+}
+#home aside {
+  background: linear-gradient(125deg, #0c1924ad, #0a1521ab);
+  border-color: #ffe0b339;
+  box-shadow:
+    inset 0 1px 0 #fff1,
+    0 12px 38px #0003;
+  backdrop-filter: blur(11px);
+}
+@container game (min-height:601px) and (min-aspect-ratio: 4/3) {
+  #home aside {
+    width: clamp(357px, 31cqw, 530px);
+    right: 3cqw;
+    bottom: 4cqh;
+  }
+  #home .ridge {
+    height: clamp(50px, 6.6cqh, 80px);
+  }
+}
+@container game (min-aspect-ratio: 2/1) {
+  #home {
+    background-position:
+      center,
+      center,
+      center 65%;
+  }
+}
+@container game (max-aspect-ratio: 5/4) {
+  #home {
+    background-position:
+      center,
+      center,
+      35% 50%;
+  }
+}
+@container game (orientation:portrait) {
+  #home {
+    background:
+      linear-gradient(0deg, #020815eb, #040c19cc 33%, transparent 75%),
+      var(--art-menu) 68% 43% / cover no-repeat;
+  }
+}
+#home .title,
+#home .corner,
+#home aside {
+  z-index: 1;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 65% 13%, #ffedc9 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 19%, #b9daff 0 1px, transparent 2px),
+    radial-gradient(circle at 79% 27%, #fcffd2 0 1px, transparent 2px),
+    radial-gradient(circle at 26% 8%, #fff 0 1px, transparent 2px),
+    radial-gradient(ellipse at 78% 46%, #ff9d4617, transparent 26%);
+  animation: twinkle 5.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.86;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home::before {
+    animation: none;
+  }
+}
+.dimmer {
+  background: #02091685;
+  backdrop-filter: blur(6px);
+}
+.modal {
+  background: linear-gradient(132deg, #203647bf, #0c1b2b8c 39%, #08121e99), rgba(9, 19, 30, 0.79);
+  box-shadow:
+    0 22px 80px #0007,
+    inset 0 1px 0 #fff1;
+  border-color: #cee7ff38;
+}
+.modal header {
+  background: linear-gradient(100deg, #7399af0e, transparent);
+}
+.modal .content .planRoutes button.route {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background: #0b1824;
+  text-shadow: 0 1px 4px #000;
+}
+.planRoutes .route::before,
+.planRoutes .route::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.planRoutes .route::before {
+  background-image: var(--art-rute);
+  background-size: 100% 306%;
+  background-position: center calc(var(--index) * 50%);
+  transition: transform 0.35s;
+}
+.planRoutes .route::after {
+  background: linear-gradient(95deg, #041122e8 4%, #061323bf 40%, #07122140 75%, #061023bf);
+}
+.planRoutes .route:hover::before {
+  transform: scale(1.05);
+}
+.modal .content .planRoutes button.route.selected {
+  color: #ffda8a;
+  border-color: #ffbf59;
+  box-shadow: 0 0 0 1px #ffbf59;
+}
+.modal .content .planRoutes .route small {
+  color: #f2f5fa;
+  font-weight: 600;
+}
+.planRoutes .route em {
+  color: #fff8e8;
+  background: #020910a6;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.modal .gridchars .char {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--coat) 16%, #0f1b27), #0a1420);
+}
+.char .portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #060f19ab, transparent 31%);
+}
+.char .portrait i {
+  z-index: 1;
+}
+.char .portrait img {
+  object-position: center 24%;
+}
+.char.selected .portrait img {
+  transform: scale(1.015);
+}
+.modal .gridchars .char.selected {
+  border-color: #ffd17b;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 7px 24px #fcab281c;
+}
+@container game (min-height:601px) and (min-width:900px) {
+  .modal:is([data-panel='choices'], [data-panel='char'], [data-panel='pack']) {
+    width: min(94%, 920px);
+  }
+  .modal .planRoutes .route {
+    min-height: 87px;
+  }
+  .gridchars .char .portrait img {
+    aspect-ratio: 1.12;
+  }
+  .modal .gridchars .char strong {
+    font-size: 21px;
+  }
+  .modal .content .gearRow .itemArt {
+    width: 54px;
+    height: 54px;
+  }
+  .modal .content .pack .itemArt {
+    width: 58px;
+    height: 58px;
+  }
+}
+.gearReady svg.itemArt {
+  background-image: var(--art-barang);
+  background-size: 400% 400%;
+  background-position: var(--sx) var(--sy);
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  filter: contrast(1.08) brightness(1.05);
+}
+.gearReady svg.itemArt > * {
+  display: none;
+}
+.gearReady .modal .pack .item:not(.selected) .itemArt {
+  opacity: 0.87;
+}
+.gearReady .item:hover .itemArt {
+  transform: scale(1.06);
+}
+.gearReady .itemArt {
+  transition: transform 0.18s;
+}
+.modal .content .pack .item.selected {
+  background: linear-gradient(124deg, #3c3322a8, #1420309c);
+  border-color: #efb353ad;
+}
+#hud .quest,
+#hud .meta,
+#hud .vitals,
+#hud .lowprofile,
+#hud .tool:not(.lit) {
+  background: linear-gradient(150deg, #0d1c29d9, #07111dcc);
+  border-color: #d2e5f532;
+  box-shadow:
+    inset 0 1px #ffffff0c,
+    0 5px 17px #01071136;
+}
+#hud .quest {
+  border-left: 3px solid var(--gold);
+}
+#hud .quest small {
+  color: #ffd789;
+}
+#hud #compass {
+  filter: drop-shadow(0 1px 3px #000b);
+}
+#hud #tools .tool.lit {
+  background: #372711df;
+  color: #ffd173;
+}
+#hud #tools .tool kbd {
+  font-variant-numeric: tabular-nums;
+}
+#hud .vitals i {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--c) 24%, transparent);
+}
+@container game (max-height:600px) {
+  .modal .content .planRoutes button.route {
+    padding-block: 6px;
+  }
+  .planRoutes .route em {
+    padding: 2px 3px;
+  }
+  .gridchars .char .portrait img {
+    object-position: center 27%;
+  }
+  .modal .gridchars .char .portrait {
+    min-height: 0;
+  }
+}
+@container game (min-width:800px) and (orientation:landscape) and (max-height:600px) {
+  #home aside {
+    width: 33cqw;
+    right: max(var(--sr), 1.9cqw);
+  }
+  #home .profile {
+    padding-inline: 12px;
+  }
+}

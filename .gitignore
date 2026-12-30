@@ -1,0 +1,7 @@
+node_modules/
+/outputs/
+sumber/test.html
+sumber/*.png
+sumber/*.log
+.env
+.env.*
